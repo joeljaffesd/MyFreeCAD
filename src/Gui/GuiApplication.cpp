@@ -201,6 +201,14 @@ bool GUIApplication::event(QEvent* ev)
             Application::Instance->open(fn, "FreeCAD");
             return true;
         }
+
+        // Non-native formats (STEP, IGES, ...): dispatch through the same
+        // importer lookup that handles files given on the command line
+        std::list<std::string> files;
+        files.emplace_back(file.toStdString());
+        if (!App::Application::processFiles(files).empty()) {
+            return true;
+        }
     }
 
     return GUIApplicationNativeEventAware::event(ev);
