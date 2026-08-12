@@ -97,6 +97,31 @@ bool StdCmdCascadeWindows::isActive()
 }
 
 //===========================================================================
+// Std_MainMinimize
+//===========================================================================
+DEF_STD_CMD(StdCmdMainMinimize)
+
+StdCmdMainMinimize::StdCmdMainMinimize()
+    : Command("Std_MainMinimize")
+{
+    sGroup = "Window";
+    sMenuText = QT_TR_NOOP("&Minimize");
+    sToolTipText = QT_TR_NOOP("Minimizes the main window");
+    sWhatsThis = "Std_MainMinimize";
+    sStatusTip = sToolTipText;
+#ifdef Q_OS_MACOS
+    sAccel = "Ctrl+M";  // Cmd+M
+#endif
+    eType = NoTransaction;
+}
+
+void StdCmdMainMinimize::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+    getMainWindow()->showMinimized();
+}
+
+//===========================================================================
 // Std_CloseActiveWindow
 //===========================================================================
 DEF_STD_CMD_A(StdCmdCloseActiveWindow)
@@ -510,6 +535,7 @@ void CreateWindowStdCommands()
 
     rcCmdMgr.addCommand(new StdCmdTileWindows());
     rcCmdMgr.addCommand(new StdCmdCascadeWindows());
+    rcCmdMgr.addCommand(new StdCmdMainMinimize());
     rcCmdMgr.addCommand(new StdCmdCloseActiveWindow());
     rcCmdMgr.addCommand(new StdCmdCloseAllWindows());
     rcCmdMgr.addCommand(new StdCmdActivateNextWindow());

@@ -826,7 +826,8 @@ MenuItem* StdWorkbench::setupMenuBar() const
     // Windows
     auto wnd = new MenuItem(menuBar);
     wnd->setCommand("&Windows");
-    *wnd << "Std_ActivateNextWindow" << "Std_ActivatePrevWindow" << "Separator"
+    *wnd << "Std_MainMinimize" << "Separator"
+         << "Std_ActivateNextWindow" << "Std_ActivatePrevWindow" << "Separator"
          << "Std_TileWindows" << "Std_CascadeWindows" << "Separator"
          << "Std_WindowsMenu" << "Std_Windows";
 

@@ -41,6 +41,7 @@
 #include <QFont>
 #include <QFontMetrics>
 #include <QImageReader>
+#include <QKeySequence>
 #include <QMessageBox>
 #include <QPainter>
 #include <QPointer>
@@ -1911,7 +1912,13 @@ StdMainFullscreen::StdMainFullscreen()
     sWhatsThis = "Std_MainFullscreen";
     sStatusTip = sToolTipText;
     sPixmap = "view-fullscreen";
+#ifdef Q_OS_MACOS
+    sAccel = keySequenceToAccel(QKeySequence::FullScreen);  // Ctrl+Cmd+F
+#else
+    // QKeySequence::FullScreen resolves to F11 here, which is
+    // already taken by Std_ViewFullscreen
     sAccel = "Alt+F11";
+#endif
     eType = Alter3DView;
 }
 
